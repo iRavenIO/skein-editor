@@ -151,3 +151,5 @@ The files for the editors are generated from the keywords of the installed Skein
 Short answers to common problems: [the questions of the wiki](https://github.com/iRavenIO/skein-editor/blob/main/wiki/Questions.md).
 
 License: Apache-2.0.
+
+The iRaven raven mark was drawn for iRaven. © iRaven. It is not covered by the Apache licence of the code.
