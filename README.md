@@ -5,7 +5,7 @@
 
 # skein-editor
 
-Colours for the flows of [Skein](https://github.com/iRavenIO/Skein), the `.skein` files, in VS Code, Cursor, Vim, Neovim and JetBrains editors. And a language server, `skein lsp`, with completion, help, problems and "go to".
+Colours for the `.skein` files of [Skein](https://github.com/iRavenIO/Skein), a Python library that turns plain sentences into an AI workflow with models, tools and people in it. They work in VS Code, Cursor, Vim, Neovim and JetBrains editors. There is also a language server, `skein lsp`, with completion, help, problems and "go to".
 
 ```skein
 # Say who is there, or stop.
