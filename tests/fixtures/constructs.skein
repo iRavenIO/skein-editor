@@ -1,4 +1,4 @@
-# Every construct of the language (docs/20 of the core), and texts that only look like one.
+# Every construct of the language, and texts that only look like one.
 FLOW: Every construct AND more
   Lower case then, given and on are words, and so is THEN in the middle of a line.
   A description has no references: {not.one} and no [names].

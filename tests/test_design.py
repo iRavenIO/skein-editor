@@ -12,7 +12,7 @@ import pytest
 from skein_editor import pictures
 from tests.conftest import ROOT
 
-# The SHA-256 of each file in the design of the workspace, `design/iraven/`.
+# The SHA-256 of each file in the design, `design/iraven/`.
 COPIES = {
     "docs/logo/skein-ink.svg": "6302ff295dc537a161a6198c22f0027fcbbaf45666ce5cbd3a788e5410e3f644",
     "docs/logo/skein-white.svg": "9738800e6fee06120d1aadff1bdc89f7635964e6c5f6879139b79d5260f8e41e",
@@ -38,9 +38,13 @@ READMES = sorted(
 PAGES = [ROOT / name for name in ("README.md", "vscode/README.md", "vim/README.md")]
 
 
+# `README.md` is also the page on PyPI, which finds a picture only by a full address.
+RAW = "https://raw.githubusercontent.com/iRavenIO/skein-editor/main/"
+
+
 @pytest.mark.parametrize("path", PAGES, ids=lambda path: str(path.relative_to(ROOT)))
 def test_a_page_begins_with_the_logo(path: Path) -> None:
-    up = "../" * (len(path.relative_to(ROOT).parts) - 1)
+    up = "../" * (len(path.relative_to(ROOT).parts) - 1) or RAW
     assert path.read_text(encoding="utf-8").startswith(
         "<picture>\n"
         '  <source media="(prefers-color-scheme: dark)" '
@@ -65,7 +69,7 @@ def test_every_picture_of_a_page_has_its_words_and_is_there(path: Path) -> None:
     assert all(re.search(r' alt="[^"]+"', image) for image in images)
     assert text.count("<picture>") == text.count("(prefers-color-scheme: dark)") == len(images)
     for name in re.findall(r'(?:src|srcset)="([^"]+)"', text):
-        assert (path.parent / name).is_file(), name
+        assert (path.parent / name.removeprefix(RAW)).is_file(), name
 
 
 @pytest.mark.parametrize("path", READMES, ids=lambda path: str(path.relative_to(ROOT)))

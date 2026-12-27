@@ -1,4 +1,4 @@
-"""The life of the server and its messages (LSP 3.17, what docs design-editor-help needs)."""
+"""The life of the server and its messages (LSP 3.17)."""
 
 from __future__ import annotations
 
@@ -190,6 +190,9 @@ class Server:
         )
 
     def _shut_down(self, params: Any, request: Request) -> None:
+        for waiting in list(self.pending.values()):
+            if waiting is not request:  # its call ends with the server
+                waiting.fail(wire.CANCELLED, "the server is shut down")
         request.reply(None)
         self._shutdown = True
 

@@ -1,4 +1,4 @@
-"""Completion (D101): keywords at the start of a line, the sentences of the steps behind a
+"""Completion: keywords at the start of a line, the sentences of the steps behind a
 step keyword, names inside `{`, and scenarios behind `RUN` and `GO`."""
 
 from __future__ import annotations

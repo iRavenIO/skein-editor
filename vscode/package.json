@@ -10,7 +10,7 @@
     "syntax highlighting"
   ],
   "icon": "icon/skein-web-512.png",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "publisher": "iravenio",
   "license": "Apache-2.0",
   "engines": {

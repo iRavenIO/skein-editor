@@ -1,4 +1,4 @@
-"""Pictures of the window of an editor in the two themes, for the review of the design.
+"""Pictures of the window of an editor in the two themes.
 
 Every colour is read from the built theme by the name VS Code gives it; no value stands here. It
 is a drawing of the parts and not VS Code itself. `states` shows states at once that an editor

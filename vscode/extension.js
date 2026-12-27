@@ -10,7 +10,7 @@ const { LanguageClient, CloseAction, ErrorAction } = require('vscode-languagecli
 const HELP =
   'Skein: completion and problems are off, because `skein lsp` did not start. ' +
   'Run `uv run skein add editor` in the project. Without skein-tools: ' +
-  '`uv add --dev "skein-editor @ git+https://github.com/iRavenIO/skein-editor"`. ' +
+  '`pip install skein-editor`. ' +
   'Or set `skein.command`. Colours still work.';
 const AGAIN = 'Try again';
 
@@ -136,8 +136,9 @@ function startAll() {
 
 async function stop() {
   const old = [...clients.values()];
-  await Promise.all(old.map((state) => state.starting));
+  // At once: a client that starts while these end is a new one and stays.
   clients.clear();
+  await Promise.all(old.map((state) => state.starting));
   await Promise.all(
     old.map(async ({ client }) => {
       if (client && client.needsStop()) await client.stop();

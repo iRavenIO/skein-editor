@@ -1,4 +1,4 @@
-# The flow samples of the design of 0.10: what is done instead when a line or a scenario fails.
+# Flow samples: what is done instead when a line or a scenario fails.
 FLOW: Answer every ticket, whatever fails
 
   BACKGROUND:

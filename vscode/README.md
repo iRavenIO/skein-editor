@@ -35,10 +35,10 @@ The colours work with every theme. The extension also closes brackets and doc st
 
 In a trusted workspace the extension runs `uv run skein lsp` in the folder of your project. You get completion, help on a word, the problems of `skein check` while you type, and "go to" for steps and scenarios.
 
-Nothing is on PyPI yet. In your project, add the language server from GitHub:
+In your project, add the language server:
 
 ```console
-uv add --dev "skein-editor @ git+https://github.com/iRavenIO/skein-editor"
+uv add --dev skein-editor
 ```
 
 - The setting `skein.command` replaces `uv run skein`. It is a list of words, for example `["/opt/venv/bin/skein"]`. It is read from your own settings, not from those of a workspace. No shell is used.
@@ -47,7 +47,7 @@ uv add --dev "skein-editor @ git+https://github.com/iRavenIO/skein-editor"
 - Each project of a workspace has its own server, so each uses its own Python.
 - `uv` may not be found when the app is started from the Dock, which does not read the path of your shell. Put the full path into `skein.command`, for example `["/opt/homebrew/bin/uv", "run", "skein"]`.
 - Cursor has workspace trust off by default, so there the server starts in every folder and loads its code. To turn trust on, set `"security.workspace.trust.enabled": true`.
-- Problems while you type need Skein from main, 25 December 2026 or later: `uv lock --upgrade-package skein`, then `uv sync`.
+- Problems while you type need `skein-core` 0.10.0 or later: `uv lock --upgrade-package skein-core`, then `uv sync`.
 
 ## Switch the themes on
 
@@ -66,11 +66,11 @@ To follow the light and dark setting of your system, add this to your settings:
 
 ## Install
 
-The extension is not published. Build it in the root of the repository. This needs Node.js, and the first run needs the network:
+The extension is not on the Marketplace. Build it in the root of the repository. This needs Node.js, and the first run needs the network:
 
 ```console
 make vsix
-code --install-extension vscode/skein-0.5.0.vsix
+code --install-extension vscode/skein-0.5.1.vsix
 ```
 
 For Cursor, use `cursor --install-extension` with the same file.

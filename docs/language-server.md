@@ -4,10 +4,10 @@
 
 ## Install it in your project
 
-Nothing is on PyPI yet. Add it from GitHub to the development group of your project:
+Add it to the development group of your project:
 
 ```console
-uv add --dev "skein-editor @ git+https://github.com/iRavenIO/skein-editor"
+uv add --dev skein-editor
 uv run skein lsp --help
 ```
 

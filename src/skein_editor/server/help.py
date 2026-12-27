@@ -1,4 +1,4 @@
-"""Help on a keyword, a sentence and a name in braces, and go to (D101)."""
+"""Help on a keyword, a sentence and a name in braces, and go to."""
 
 from __future__ import annotations
 

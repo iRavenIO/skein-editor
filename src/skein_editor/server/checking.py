@@ -9,7 +9,7 @@ from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
 
-from skein_editor.server import completion
+from skein_editor.server import completion, wire
 from skein_editor.server import help as helping
 from skein_editor.server.calls import Calls, Job, TooSlow
 from skein_editor.server.documents import Document, path_of
@@ -151,11 +151,16 @@ class Checker(Events):
 
         def work(job: Job) -> None:
             arguments = ["scope", "--text", str(path), f"{where.line}:{where.column}"]
-            found = self.ask(job, "scope", root, arguments, where.text)
-            if isinstance(found, dict):
-                self.forget("scope", root)
-            if not job.cancelled.is_set():
-                request.reply(answer(found) if isinstance(found, dict) else None)
+            try:
+                found = self.ask(job, "scope", root, arguments, where.text)
+                if isinstance(found, dict):
+                    self.forget("scope", root)
+                if not job.cancelled.is_set():
+                    request.reply(answer(found) if isinstance(found, dict) else None)
+            except Exception as error:  # nothing else would answer
+                text = f"{type(error).__name__}: {error}"
+                note(f"{kind}: {text}")
+                request.fail(wire.INTERNAL_ERROR, text)
 
         self.calls.start(key, work, wait=0)
 
@@ -269,8 +274,8 @@ class Checker(Events):
                 ("old core", root),
                 WARNING,
                 f"Skein: the core of {root} is too old for problems while you type. It needs "
-                "Skein 0.10.0 from main, 25 December 2026 or later: run "
-                "`uv lock --upgrade-package skein`, then `uv sync`.",
+                "Skein 0.10.0 or later: run "
+                "`uv lock --upgrade-package skein-core`, then `uv sync`.",
             )
         elif found is None:
             lines = (answer.err.strip() or answer.out.strip()).splitlines()
@@ -323,6 +328,7 @@ class Checker(Events):
             alone = copies[:1] + [c for c in copies[1:] if not inside(c) or not c.saved()]
             saved = [copy for copy in copies if copy not in alone]
             failed = False
+            problems: set[str] = set()
             for number, first in enumerate(alone):
                 assert first.path is not None
                 found = self.ask(
@@ -334,12 +340,19 @@ class Checker(Events):
                         return
                     if isinstance(found, dict):
                         self._report(root, found["problems"], of_call)
+                        problems.update(problem["message"] for problem in found["problems"])
                         continue
                     failed = True  # what was said before may be wrong now
                     for document in of_call:
                         self._publish(document.uri, document.version, [])
             if not failed:
                 self.forget("check", root)
+                with self.lock:  # a problem that is gone is said again when it comes back
+                    self._said = {
+                        key
+                        for key in self._said
+                        if key[:2] != ("problem", root) or key[2] in problems
+                    }
 
         self.calls.start(("check", root), work)
 

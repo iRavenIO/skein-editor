@@ -9,7 +9,7 @@ The generator. It reads the language from the installed Skein core and writes th
 | `vim.py` | the syntax, file type and settings for Vim |
 | `themes.py` | the themes "Skein Light" and "Skein Dark": which token of the design colours which word and which part of the window |
 | `pictures.py` | the two pictures of a flow for the page of the extension, made from the grammar and the themes |
-| `windows.py` | the pictures of the window of an editor in both themes, for the review of the design |
+| `windows.py` | the pictures of the window of an editor in both themes |
 | `tokenizer.py` | a small TextMate engine: it finds the scopes of each word, for the pictures and the tests |
 | `vscode.py` | `package.json` and the language configuration for VS Code, and the page that is packed with the extension |
 | `generate.py` | the command `skein-editor-generate` |
@@ -26,8 +26,8 @@ uv run skein-editor-generate --check     # write nothing; exit 1 when a file is 
 
 - `language.py` holds no list of keywords. Two things are written there, because the core has no data for them: the word `FAILURES`, and that `REQUIRES` may stand beside the description of a flow. Tests check both with the core's parser.
 - `textmate.py` and `vim.py` follow the same rules. Change both together.
-- `themes.py` holds no colour value. The values come from `design/iraven/tokens/tokens.json` in the workspace, the folder that holds this repository. Where there is no such file, the committed themes stay as they are.
-- `windows.py` holds no output of `skein run`. It reads `run-80.ansi`, a copy of the file that the core keeps in the workspace, `Core/tasks/pictures/design/after/run-80.ansi`. The first line of the copy names that file. `uv run skein-editor-generate --take-run` copies it again. Do not edit the copy.
+- `themes.py` holds no colour value. The values come from `design/iraven/tokens/tokens.json` of the design, in the folder that holds this repository. The design is not part of the repository: without the file the committed themes stay as they are.
+- `windows.py` holds no output of `skein run`. It reads `run-80.ansi`, a copy of the core's `tasks/pictures/design/after/run-80.ansi`. The first line of the copy names that file. `uv run skein-editor-generate --take-run` copies it again. Do not edit the copy.
 - A new keyword of the core is coloured without a change here. A new value after a keyword needs a pattern in both files.
 
 ## Test

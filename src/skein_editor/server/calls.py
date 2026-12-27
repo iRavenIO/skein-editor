@@ -1,4 +1,4 @@
-"""The core as a program of its own (D104). For each kind of call and each project one runs at
+"""The core as a program of its own. For each kind of call and each project one runs at
 a time: a newer one ends the older, with all its children. A step file that prints, never ends
 or starts a child cannot reach the server. Only a child that makes a session
 of its own (`start_new_session`) is not ended and lives on."""
@@ -22,6 +22,7 @@ from typing import IO, Any
 # `-P`: a folder of the project cannot take the place of the package `skein`.
 WAIT = 0.3
 LIMIT = 10.0
+TASKKILL = 5.0
 # The call ends itself with its children when the server is gone, or a moment after its time:
 # a server that is ended hard cannot end it.
 _GUARDED = f"""
@@ -70,7 +71,11 @@ def _end(process: subprocess.Popen[bytes]) -> None:
     """End the process and every child of it. On Windows: the tree under the process."""
     if sys.platform == "win32":
         if process.poll() is None:
-            subprocess.run(["taskkill", "/T", "/F", "/PID", str(process.pid)], capture_output=True)
+            command = ["taskkill", "/T", "/F", "/PID", str(process.pid)]
+            try:
+                subprocess.run(command, capture_output=True, timeout=TASKKILL)
+            except (OSError, subprocess.TimeoutExpired):
+                process.kill()  # the call at least, so that the wait for it ends
     else:
         with suppress(ProcessLookupError, PermissionError):
             os.killpg(process.pid, signal.SIGKILL)

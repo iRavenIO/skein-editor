@@ -27,8 +27,9 @@ if (scenario === 'own-setting') settings.globalValue = ['mine'];
 const one = { uri: uri(path.join(folder, 'one')) };
 const two = { uri: uri(path.join(folder, 'two')) };
 const adds = scenario.startsWith('added');
-const apart = adds || scenario.startsWith('removed');
-const slow = scenario === 'slow' || scenario === 'removed-slow';
+const opens = scenario === 'opened-slow';
+const apart = adds || opens || scenario.startsWith('removed');
+const slow = opens || scenario === 'slow' || scenario === 'removed-slow';
 
 let pressed = scenario === 'fails-then-works';
 let failures = scenario.startsWith('fails') || scenario === 'lock-changes' ? 1 : 0;
@@ -39,7 +40,9 @@ const vscode = {
     workspaceFolders: apart ? (adds ? [one] : [one, two]) : [{ uri: uri(folder) }],
     textDocuments: [
       document(path.join(folder, 'one', 'flows', 'f.skein')),
-      ...(apart || scenario === 'two-projects' ? [document(path.join(folder, 'two', 'g.skein'))] : []),
+      ...((apart && !opens) || scenario === 'two-projects'
+        ? [document(path.join(folder, 'two', 'g.skein'))]
+        : []),
     ],
     getConfiguration: () => ({
       inspect: () => settings,
@@ -139,6 +142,18 @@ Module._load = function (request, ...rest) {
     events.configuration(changed);
     await settle();
     log.push({ released: true });
+    while (held.length) {
+      held.shift()();
+      await settle();
+    }
+  }
+  if (opens) {
+    events.configuration({ affectsConfiguration: () => true });
+    await settle();
+    const late = document(path.join(folder, 'two', 'g.skein'));
+    vscode.workspace.textDocuments.push(late);
+    events.open(late);
+    await settle();
     while (held.length) {
       held.shift()();
       await settle();

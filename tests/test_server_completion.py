@@ -1,4 +1,4 @@
-"""Completion (LS4): every offered completion, put into the flow, gives a flow the core reads."""
+"""Completion: every offered completion, put into the flow, gives a flow the core reads."""
 
 from __future__ import annotations
 

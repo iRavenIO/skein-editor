@@ -1,17 +1,24 @@
-"""What the review of the language server found (LS8)."""
+"""Faults of the language server that were found and fixed."""
 
 from __future__ import annotations
 
 import io
+import subprocess
+import sys
 import time
+from collections.abc import Callable
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
 from skein.language.lexer import DOC_FENCE
 
-from skein_editor.server import checking, completion, wire
+from skein_editor.server import calls, checking, completion, wire
+from skein_editor.server.calls import Job
 from skein_editor.server.context import Flow
+from skein_editor.server.documents import Document
+from skein_editor.server.server import Request
 from tests.lsp import Editor, project
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -86,6 +93,8 @@ class Fake:
         self.lock = threading.RLock()
         self.sent: list[dict[str, Any]] = []
         self.writer = self
+        self.documents: dict[str, Document] = {}
+        self.pending: dict[int, Request] = {}
 
     def send(self, message: dict[str, Any]) -> None:
         self.sent.append(message)
@@ -210,3 +219,69 @@ def test_the_keyword_of_every_line_is_offered_there(path: Path) -> None:
         if row.keyword not in [item["label"] for item in found]:
             missing.append(f"{number + 1}: {row.text.strip()}")
     assert missing == []
+
+
+class Now:
+    """Calls that are made at once."""
+
+    def start(self, key: object, work: Callable[[Job], None], wait: float | None = None) -> None:
+        work(Job(1))
+
+
+def test_a_problem_outside_the_flows_is_said_again_when_it_comes_back(tmp_path: Path) -> None:
+    root = project(tmp_path / "p", STEPS)
+    path = root / "flows" / "f.skein"
+    path.write_text(GOOD)
+    server = Fake()
+    server.documents = {"u": Document("u", path, GOOD, 1)}
+    checker = checking.Checker(server, Now())  # type: ignore[arg-type]
+    fault = {"file": None, "severity": "error", "message": "no steps", "code": "P001"}
+    answers = [[fault], [fault], [], [fault]]
+    checker.ask = lambda *_: {"problems": answers.pop(0)}  # type: ignore[method-assign]
+    for _ in range(4):
+        checker.check(root)
+    said = [m for m in server.sent if m.get("method") == "window/showMessage"]
+    assert len(said) == 2
+
+
+def test_an_answer_that_cannot_be_made_is_an_error(tmp_path: Path) -> None:
+    server = Fake()
+    checker = checking.Checker(server, Now())  # type: ignore[arg-type]
+    checker.ask = lambda *_: {}  # type: ignore[method-assign]
+    request = server.pending[7] = Request(server, 7)  # type: ignore[arg-type]
+    where: Any = SimpleNamespace(line=1, column=1, text="")
+    checker.with_scope("hover", tmp_path, tmp_path / "f.skein", where, request, lambda s: s["no"])
+    assert [(m["id"], m["error"]["code"]) for m in server.sent] == [(7, wire.INTERNAL_ERROR)]
+
+
+def test_a_request_that_waits_is_answered_at_the_shutdown() -> None:
+    silent = "from skein_editor.server import checking\nchecking.Checker.hover = lambda *_: None"
+    editor = Editor(extra=silent)
+    try:
+        editor.start()
+        editor.send(id=99, method="textDocument/hover", params={})
+        editor.request("shutdown")
+        assert "error" in editor.wait(lambda m: m.get("id") == 99, timeout=5)
+    finally:
+        editor.kill()
+
+
+def test_taskkill_has_a_timeout(monkeypatch: pytest.MonkeyPatch) -> None:
+    killed: list[bool] = []
+
+    class Process:
+        pid = 1
+
+        def poll(self) -> None:
+            return None
+
+        def kill(self) -> None:
+            killed.append(True)
+
+    def run(command: list[str], **settings: Any) -> None:
+        raise subprocess.TimeoutExpired(command, settings["timeout"])
+
+    monkeypatch.setattr(sys, "platform", "win32")
+    monkeypatch.setattr(subprocess, "run", run)
+    calls._end(Process())  # type: ignore[arg-type]
+    assert killed == [True]

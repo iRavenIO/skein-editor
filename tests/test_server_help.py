@@ -1,4 +1,4 @@
-"""Help and go to (LS5)."""
+"""Help and go to."""
 
 from __future__ import annotations
 

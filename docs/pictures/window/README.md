@@ -1,6 +1,6 @@
 # window
 
-The window of an editor in Skein Light and Skein Dark, for the review of the design. The files are generated: change `src/skein_editor/windows.py` or the themes, not the files.
+The window of an editor in Skein Light and Skein Dark. The files are generated: change `src/skein_editor/windows.py` or the themes, not the files.
 
 | Files | What they show |
 |---|---|
@@ -21,7 +21,7 @@ Open a file in a browser to see it. It loads nothing, so the letters are those o
 
 - Every colour comes from the built theme, by the name VS Code gives it.
 - It is a drawing and not VS Code. `states` shows at once what an editor shows one after the other.
-- The output in the terminal is read from `src/skein_editor/run-80.ansi`, a copy of `run-80.ansi` of the core. `uv run skein-editor-generate --take-run` takes the newest one from the workspace. A new picture in the core changes nothing here until then.
+- The output in the terminal is read from `src/skein_editor/run-80.ansi`, a copy of `run-80.ansi` of the core. `uv run skein-editor-generate --take-run` takes the newest one from a clone of Skein in the folder `Core` beside this repository. A new picture in the core changes nothing here until then.
 - The problem and the suggestions are those of `skein lsp`, which the extension runs in a trusted workspace. It gives problems for open flows only.
 
 ## Not finished

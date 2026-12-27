@@ -32,7 +32,7 @@ SKEIN_EDITOR_NETWORK=1 uv run pytest tests/test_vscode.py -q     # also builds t
 
 ## Rules
 
-- A test reads no file outside this repository, with two exceptions: `test_themes.py` compares the themes with the tokens of the design, and `test_windows.py` compares the terminal with the run of the core. Those tests are skipped when the repository does not lie in the workspace.
+- A test reads no file outside this repository, with two exceptions: `test_themes.py` compares the themes with the tokens of the design, and `test_windows.py` compares the terminal with the run of the core. Those tests are skipped when the design and the core are not beside the repository.
 - No test uses the network unless `SKEIN_EDITOR_NETWORK=1` is set.
 - Every fixture is a flow that the core reads without a problem. A test checks this.
 - `constructs.skein` holds every keyword except `OTHERWISE`, which is in `otherwise.skein`. Add a new one there.
@@ -40,5 +40,5 @@ SKEIN_EDITOR_NETWORK=1 uv run pytest tests/test_vscode.py -q     # also builds t
 
 ## Not finished
 
-- No test starts VS Code. `src/skein_editor/tokenizer.py` stands in for its engine. On 24 December 2026 both gave the same scopes for the five fixtures; that comparison was made by hand.
+- No test starts VS Code. `src/skein_editor/tokenizer.py` stands in for its engine. Both gave the same scopes for the five fixtures; when compared by hand.
 - No test looks at a theme in a running editor. On 24 December 2026 both were looked at in VS Code for the web, by hand.

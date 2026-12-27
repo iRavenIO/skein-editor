@@ -333,7 +333,7 @@ SHAPES: list[tuple[str, ...]] = [
             ("panel.background", "list.activeSelectionBackground"),
         )
     ),
-    # A field at rest has a soft line, as the design says (K41, fault 16 of the second review). The
+    # A field at rest has a soft line, as the design says. The
     # line that tells which field takes the keys is the one of the focus.
     ("focusBorder", "editor.background"),
     ("focusBorder", "editorWidget.background"),
@@ -369,7 +369,7 @@ def test_the_window_can_be_read(kind: str) -> None:
 
 
 # A chosen thing, and what it lies on. The least is that of `chosen`
-# on `side` in light, which the design review saw well.
+# on `side` in light, which can be seen well.
 CHOSEN = [
     ("editor.background", "editor.selectionBackground"),
     ("editorActionList.background", "editorActionList.focusBackground"),
@@ -683,7 +683,7 @@ def test_a_state_colours_states_only() -> None:
 @in_the_workspace
 @pytest.mark.parametrize("kind", KINDS)
 def test_a_kind_colours_no_state(kind: str) -> None:
-    """R7 of the design. The colours that a kind has, and that no other name has, stand only at
+    """The colours that a kind has, and that no other name has, stand only at
     parts that tell kinds of things apart: series, branches, values and the colours of a program."""
     design = json.loads(TOKENS.read_text(encoding="utf-8"))
     kinds = {

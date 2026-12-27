@@ -428,15 +428,15 @@ wheels = [
 
 [[package]]
 name = "skein-core"
-version = "0.11.0"
-source = { git = "https://github.com/iRavenIO/Skein?branch=main#d90be761309622b3c2c1f1149ecbf0cefdcaa515" }
+version = "0.11.1"
+source = { git = "https://github.com/iRavenIO/Skein?branch=main#611c1f26cd215006238f64c07213e1f388a38bd3" }
 dependencies = [
     { name = "pyyaml" },
 ]
 
 [[package]]
 name = "skein-editor"
-version = "0.5.0"
+version = "0.5.1"
 source = { editable = "." }
 dependencies = [
     { name = "skein-core" },

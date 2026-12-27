@@ -1,4 +1,4 @@
-"""What the server leaves behind, and what it asks the editor to watch (LS6)."""
+"""What the server leaves behind, and what it asks the editor to watch."""
 
 from __future__ import annotations
 

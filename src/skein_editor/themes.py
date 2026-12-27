@@ -1,8 +1,7 @@
 """The colour themes "Skein Light" and "Skein Dark" for VS Code.
 
 No colour value stands here: each part of the window and each kind of word names a token of the
-design, and the values come from its token file. `docs/design-use.md` of the workspace says what
-a token is for. `palette` lists the names that may stand here.
+design, and the values come from its token file. `palette` lists the names that may stand here.
 
 The order of the window: the surfaces are steps of one family, a chosen thing is `chosen`, and
 the accent fills the main button and nothing else.
@@ -16,7 +15,7 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-# The token file, from the folder that holds this repository.
+# The token file of the design, from the folder that holds this repository.
 TOKENS = Path("design/iraven/tokens/tokens.json")
 
 LABELS = {"light": "Skein Light", "dark": "Skein Dark"}

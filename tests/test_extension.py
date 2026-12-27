@@ -1,4 +1,4 @@
-"""The program of the VS Code extension (LS6)."""
+"""The program of the VS Code extension."""
 
 from __future__ import annotations
 
@@ -121,8 +121,8 @@ def test_a_failed_start_says_what_to_do_and_can_be_tried_again(tmp_path: Path) -
     (told,) = [entry for entry in log if "message" in entry]
     assert told["buttons"] == ["Try again"]
     assert "uv run skein add editor" in told["message"]
-    assert "git+https://github.com/iRavenIO/skein-editor" in told["message"]
-    assert "uv add --dev skein-editor" not in told["message"]
+    assert "`pip install skein-editor`" in told["message"]
+    assert "git+" not in told["message"]
     assert starts(run("lock-changes", tmp_path)) == [DEFAULT, DEFAULT]
 
 
@@ -140,6 +140,12 @@ def test_a_setting_changed_during_the_start_restarts_once(tmp_path: Path) -> Non
     log = run("slow", tmp_path)
     steps = [next(iter(entry)) for entry in log]
     assert steps == ["start", "released", "stop", "start"]
+
+
+@needs_node
+def test_a_flow_opened_during_a_restart_gets_one_server(tmp_path: Path) -> None:
+    log = run("opened-slow", tmp_path)
+    assert [Path(e["cwd"]).name for e in log if "start" in e] == ["one", "two", "one"]
 
 
 def of(log: list[dict[str, Any]], what: str) -> list[str]:
