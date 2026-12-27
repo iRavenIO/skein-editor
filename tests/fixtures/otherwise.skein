@@ -1,0 +1,58 @@
+# The flow samples of the design of 0.10: what is done instead when a line or a scenario fails.
+FLOW: Answer every ticket, whatever fails
+
+  BACKGROUND:
+    ON the run has [failed]
+      GO to [Report failure]
+
+  GIVEN the documents data/help/*.md
+    AS [docs]
+    OTHERWISE the documents of the last run are taken
+  WAIT for the approval of {input.owner}
+    AS [approval]
+    TIMEOUT 2h
+    OTHERWISE the line is skipped
+  RUN the answers for every ticket [Answer ticket]
+    AS [answers]
+    OTHERWISE the team is told that {failure.message}
+      WITH [slack]
+  RETURN {answers.results}
+
+  SCENARIO OUTLINE: Answer ticket
+    ONCE for the ticket {ticket.id}
+    WHEN the model answers {ticket.text} from {pages}
+      AS [answer]
+      WITH the careful model [model_smart]
+      RETRY 3 TIMES EVERY 10s
+      TIMEOUT 2min
+      OTHERWISE the standard answer for {ticket.label} is taken
+      ON the model is not [!sure]
+        GO to a person [Escalate] with {ticket}
+    THEN the mail {answer.text} is sent to {ticket.email}
+      AS [sent]
+      ONCE for the ticket {ticket.id}
+      OTHERWISE the mail to {ticket.email} is looked up in the outbox
+        WITH the mail archive [archive]
+        RETRY 2 TIMES EVERY 1 min
+        TIMEOUT 30s
+    RETURN {answer.text}
+    OTHERWISE the ticket {ticket.id} is given to a person
+
+    PER [ticket] IN {input.tickets}
+      ALLOW {5%} FAILURES
+
+  SCENARIO: Escalate
+    NEEDS {ticket}
+    THEN the issue {ticket.title} is opened in {config.project}
+      AS [issue]
+      REQUIRES [container]
+      ONCE for the ticket {ticket.id}
+      OTHERWISE the issue with the title {ticket.title} is found in {config.project}
+    THEN the customer is told about {issue.url}
+      OTHERWISE "{failure.step}" [failed] with {failure.reason} AND {failure.message} AS text
+    RETURN {issue.url}
+
+  SCENARIO: Report failure
+    THEN the message Run {run.id} failed is posted to the channel {config.alerts}
+      WITH [slack]
+      OTHERWISE the line is skipped

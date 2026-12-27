@@ -1,0 +1,9 @@
+*.vsix
+README.md
+icon/*.svg
+images/**
+# The program goes in as one file, with the licences of what is in it.
+node_modules/**
+extension.js
+build.js
+package-lock.json

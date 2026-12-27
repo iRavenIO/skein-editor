@@ -1,0 +1,100 @@
+{
+  "name": "skein",
+  "displayName": "Skein",
+  "description": "Completion, help, problems and colours for Skein flows (.skein)",
+  "keywords": [
+    "skein",
+    "flow",
+    "workflow",
+    "pipeline",
+    "syntax highlighting"
+  ],
+  "icon": "icon/skein-web-512.png",
+  "version": "0.5.0",
+  "publisher": "iravenio",
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.82.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Themes"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:skein"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "In a workspace that is not trusted there are colours only. Completion and problems load the code of the project."
+    },
+    "virtualWorkspaces": false
+  },
+  "scripts": {
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "vscode-languageclient": "9.0.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "skein",
+        "aliases": [
+          "Skein"
+        ],
+        "extensions": [
+          ".skein"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "skein",
+        "scopeName": "source.skein",
+        "path": "./syntaxes/skein.tmLanguage.json"
+      }
+    ],
+    "themes": [
+      {
+        "label": "Skein Light",
+        "uiTheme": "vs",
+        "path": "./themes/skein-light-color-theme.json"
+      },
+      {
+        "label": "Skein Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/skein-dark-color-theme.json"
+      }
+    ],
+    "configuration": {
+      "title": "Skein",
+      "properties": {
+        "skein.command": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "uv",
+            "run",
+            "skein"
+          ],
+          "scope": "machine",
+          "description": "The words of the command that runs Skein in the project. The extension adds lsp. No shell is used."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "[skein]": {
+        "editor.tabSize": 2,
+        "editor.insertSpaces": true
+      }
+    }
+  }
+}

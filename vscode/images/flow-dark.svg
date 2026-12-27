@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 445 348" width="445" height="348" role="img" aria-label="The flow Greet a guest in colour, with numbered lines. The keywords and the names of the flow and its scenario are bold, the names in brackets are violet, the values are the colour of sand and the comment is pale." font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" xml:space="preserve">
+  <title>The flow Greet a guest in colour, with numbered lines. The keywords and the names of the flow and its scenario are bold, the names in brackets are violet, the values are the colour of sand and the comment is pale.</title>
+  <rect width="445" height="348" rx="16" fill="#0b1d1c"/>
+  <rect x="24" y="24" width="397" height="300" rx="16" fill="#122a28"/>
+  <text x="65" y="58" text-anchor="end" fill="#66918c">1</text>
+  <text x="81.0" y="58"><tspan fill="#89aaa5"># Say who is there, or stop.</tspan></text>
+  <text x="65" y="80" text-anchor="end" fill="#66918c">2</text>
+  <text x="81.0" y="80"><tspan fill="#74d0c6" font-weight="600">FLOW:</tspan><tspan fill="#eaf5f3"> </tspan><tspan fill="#eaf5f3" font-weight="600">Greet a guest</tspan></text>
+  <text x="65" y="102" text-anchor="end" fill="#66918c">3</text>
+  <text x="65" y="124" text-anchor="end" fill="#66918c">4</text>
+  <text x="98.1" y="124"><tspan fill="#74d0c6" font-weight="600">WHEN</tspan><tspan fill="#eaf5f3"> pick {</tspan><tspan fill="#c5b2e8">input.guest</tspan><tspan fill="#eaf5f3">}</tspan></text>
+  <text x="65" y="146" text-anchor="end" fill="#66918c">5</text>
+  <text x="115.2" y="146"><tspan fill="#74d0c6" font-weight="600">AS</tspan><tspan fill="#eaf5f3"> [</tspan><tspan fill="#c5b2e8">guest</tspan><tspan fill="#eaf5f3">]</tspan></text>
+  <text x="65" y="168" text-anchor="end" fill="#66918c">6</text>
+  <text x="115.2" y="168"><tspan fill="#74d0c6" font-weight="600">TIMEOUT</tspan><tspan fill="#eaf5f3"> </tspan><tspan fill="#dcc38e">5</tspan><tspan fill="#eaf5f3"> </tspan><tspan fill="#dcc38e">s</tspan></text>
+  <text x="65" y="190" text-anchor="end" fill="#66918c">7</text>
+  <text x="115.2" y="190"><tspan fill="#74d0c6" font-weight="600">ON</tspan><tspan fill="#eaf5f3"> nobody is there [</tspan><tspan fill="#c5b2e8">guest </tspan><tspan fill="#eaf5f3">=</tspan><tspan fill="#c5b2e8"> </tspan><tspan fill="#dcc38e">none</tspan><tspan fill="#eaf5f3">]</tspan></text>
+  <text x="65" y="212" text-anchor="end" fill="#66918c">8</text>
+  <text x="132.2" y="212"><tspan fill="#74d0c6" font-weight="600">GO</tspan><tspan fill="#eaf5f3"> and stop [</tspan><tspan fill="#c5b2e8">No guest</tspan><tspan fill="#eaf5f3">]</tspan></text>
+  <text x="65" y="234" text-anchor="end" fill="#66918c">9</text>
+  <text x="98.1" y="234"><tspan fill="#74d0c6" font-weight="600">RETURN</tspan><tspan fill="#eaf5f3"> {</tspan><tspan fill="#c5b2e8">guest.value</tspan><tspan fill="#eaf5f3">}</tspan></text>
+  <text x="65" y="256" text-anchor="end" fill="#66918c">10</text>
+  <text x="65" y="278" text-anchor="end" fill="#66918c">11</text>
+  <text x="98.1" y="278"><tspan fill="#74d0c6" font-weight="600">SCENARIO:</tspan><tspan fill="#eaf5f3"> </tspan><tspan fill="#eaf5f3" font-weight="600">No guest</tspan></text>
+  <text x="65" y="300" text-anchor="end" fill="#66918c">12</text>
+  <text x="115.2" y="300"><tspan fill="#74d0c6" font-weight="600">FAIL</tspan><tspan fill="#eaf5f3"> because </tspan><tspan fill="#dcc38e">"nobody is there"</tspan></text>
+</svg>

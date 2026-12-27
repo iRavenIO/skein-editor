@@ -1,0 +1,95 @@
+# Every construct of the language (docs/20 of the core), and texts that only look like one.
+FLOW: Every construct AND more
+  Lower case then, given and on are words, and so is THEN in the middle of a line.
+  A description has no references: {not.one} and no [names].
+
+  # A comment inside the description.
+  REQUIRES a "graphics card" [gpu] AND the internal network [network:internal]
+  The description goes on: {not.one}, no [names] and "no text".
+
+  BACKGROUND:
+    SERVE the forecasting model [timestral]
+    WATCH every step
+    ON the run has [failed]
+      GO to [Report failure]
+
+  START a merge request is opened in {input.repo}
+  GIVEN the documents in {config.docs.path?} # this is text
+    AS the [docs]
+  WHEN the [draft] of {docs.index} AND the FAILURES are read ON time
+    and the sentence goes on with {docs.pages}
+    # A comment between two parts of a sentence.
+    until it ends AS planned
+    ON the level is [level = poor]
+      GO back to [Tickets] AT MOST 3 TIMES
+    ON [!valid]
+      GO "at {last}" to [Tickets] AT MOST 2 TIMES with "a text" and {docs.name?}
+    ON [2]
+      GO to [Report failure]
+    ON [score >= -0.5]
+      GO to [Report failure]
+    ON [name contains "two words"]
+      GO to [Report failure]
+    ON [sure = false]
+      GO to [Report failure]
+    RETRY 3 TIMES EVERY 1.5 min
+    TIMEOUT 500 ms
+    WITH the "fast [model]" writes [model_fast] and [model-smart] checks AND = more
+    REQUIRES [size:large] AND [disk_2/ssd.v1-a]
+    ONCE for the "level {of}" the index {docs.index?}
+  THEN judge {docs.index}
+    """
+    THEN this is text, and {docs.index} is a reference.
+    # This is text too.
+    {{escaped}} {"ok": true, "company": "{docs.name?}"} {input}
+    | not | a table |
+    @not:a:tag
+    """
+  BUT the agent answers {docs.index}
+    ONCE in this run
+    | field {x.y} | values          |
+    # A comment between two rows.
+    | status      | replied \| done |
+    | source      | {docs.index}    |
+  WAIT for approval
+    TIMEOUT 2h
+  RUN the "quoted [text]" part [Tickets] with {input.owner} because "of {this} [text]"
+    AS [tickets]
+  RETURN {docs.index} AS [index] AND {tickets.results} AS [results]
+
+  SCENARIO OUTLINE: Tickets
+    NEEDS the {owner} because "of a" {reason}
+    ONCE for the ticket {ticket.id}
+    REQUIRES much memory [size:large]
+    THEN pick {ticket}
+    RETURN the {pick.value} AND nothing else
+
+    PER [ticket] IN {input.tickets}
+      IN BATCHES OF 20
+      IN PARALLEL {4}
+      SAMPLE 6
+      ALLOW {5%} FAILURES
+
+  SCENARIO OUTLINE: Chunks
+    THEN read {chunk}
+    PER one [chunk] of the file IN {input.file}
+      IN CHUNKS OF 64 MB
+      STOP ON FAILURE
+
+  SCENARIO: Index docs
+    THEN index {input.docs}
+
+    IN PARALLEL
+
+  SCENARIO: Clean data
+    THEN clean {input.data}
+
+    IN PARALLEL
+
+  SCENARIO: Write report
+    FAIL with "no {value} here"
+
+    AFTER [Index docs] AND [Clean data]
+
+  SCENARIO: Report failure
+    THEN notify about {run.failure.step?}

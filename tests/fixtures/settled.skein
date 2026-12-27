@@ -1,0 +1,32 @@
+# A flow of the core's own tests, and under it the samples of its page on the language.
+FLOW: Write a letter, by hand when the printer fails
+
+  THEN the letter to {input.name} is written
+    AS [letter]
+    RETRY 1 TIMES EVERY 10 ms
+    OTHERWISE the letter is written by hand
+  RETURN {letter.letter}
+
+  SCENARIO: What is done instead
+    WHEN the model answers the ticket {ticket.text}
+      AS [answer]
+      RETRY 3 TIMES EVERY 10s
+      OTHERWISE the standard answer for {ticket.label} is taken
+        TIMEOUT 5 s
+      ON the model is not [!sure]
+        GO to a person [Escalate]
+    THEN the mail {answer.text} is sent to {ticket.email}
+
+  SCENARIO: Answer the ticket
+    WHEN the model answers the ticket {ticket.text}
+      AS [answer]
+    THEN the mail {answer.text} is sent to {ticket.email}
+    RETURN {answer.text}
+    OTHERWISE the ticket {ticket.id} is given to a person
+
+  SCENARIO: Escalate
+    THEN the issue {title} is opened in {project}
+      AS [issue]
+      ONCE for the ticket {ticket.id}
+      OTHERWISE the issue with the title {title} is found in {project}
+    THEN the customer is told about {issue.url}

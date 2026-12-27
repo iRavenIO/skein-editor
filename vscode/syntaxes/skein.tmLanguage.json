@@ -1,0 +1,840 @@
+{
+  "name": "Skein",
+  "scopeName": "source.skein",
+  "fileTypes": [
+    "skein"
+  ],
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#doc-string"
+    },
+    {
+      "include": "#table"
+    },
+    {
+      "include": "#flow"
+    },
+    {
+      "include": "#scenario"
+    },
+    {
+      "include": "#structure"
+    },
+    {
+      "include": "#step"
+    },
+    {
+      "include": "#line-run"
+    },
+    {
+      "include": "#line-go"
+    },
+    {
+      "include": "#line-return"
+    },
+    {
+      "include": "#line-fail"
+    },
+    {
+      "include": "#subline-as"
+    },
+    {
+      "include": "#subline-on"
+    },
+    {
+      "include": "#subline-retry"
+    },
+    {
+      "include": "#subline-timeout"
+    },
+    {
+      "include": "#subline-with"
+    },
+    {
+      "include": "#subline-per"
+    },
+    {
+      "include": "#subline-in-batches-of"
+    },
+    {
+      "include": "#subline-in-chunks-of"
+    },
+    {
+      "include": "#subline-in-parallel"
+    },
+    {
+      "include": "#subline-after"
+    },
+    {
+      "include": "#subline-sample"
+    },
+    {
+      "include": "#subline-allow"
+    },
+    {
+      "include": "#subline-once"
+    },
+    {
+      "include": "#subline-needs"
+    },
+    {
+      "include": "#subline-requires"
+    },
+    {
+      "include": "#subline-serve"
+    },
+    {
+      "include": "#subline-otherwise"
+    },
+    {
+      "include": "#subline"
+    },
+    {
+      "include": "#reference"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.line.number-sign.skein",
+      "match": "^\\s*(#).*$",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.skein"
+        }
+      }
+    },
+    "doc-string": {
+      "name": "string.unquoted.docstring.skein",
+      "begin": "^\\s*(\"\"\").*$",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.begin.skein"
+        }
+      },
+      "end": "^\\s*(\"\"\")\\s*$",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.skein"
+        }
+      },
+      "patterns": [
+        {
+          "name": "constant.character.escape.skein",
+          "match": "\\{\\{[A-Za-z_][A-Za-z0-9_]*(?:\\.[A-Za-z0-9_]+)*\\??\\}\\}"
+        },
+        {
+          "include": "#doc-reference"
+        }
+      ]
+    },
+    "table": {
+      "name": "markup.table.skein",
+      "begin": "^\\s*(\\|)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.separator.table.skein"
+        }
+      },
+      "end": "^(?!\\s*(?:\\||#|$))",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "begin": "^\\s*(\\|)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.separator.table.skein"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "name": "constant.character.escape.skein",
+              "match": "\\\\\\|"
+            },
+            {
+              "name": "punctuation.separator.table.skein",
+              "match": "\\|"
+            },
+            {
+              "include": "#reference"
+            }
+          ]
+        },
+        {
+          "name": "constant.character.escape.skein",
+          "match": "\\\\\\|"
+        },
+        {
+          "name": "punctuation.separator.table.skein",
+          "match": "\\|"
+        }
+      ]
+    },
+    "flow": {
+      "begin": "^\\s*(FLOW:)\\s*(.*?)\\s*$",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.structure.skein entity.name.section.skein"
+        },
+        "2": {
+          "name": "meta.title.skein entity.name.label.skein entity.name.function.label.skein"
+        }
+      },
+      "end": "^(?=\\s*(?:SCENARIO OUTLINE:|STOP ON FAILURE(?= |\\s*$)|IN BATCHES OF(?= |\\s*$)|IN CHUNKS OF(?= |\\s*$)|BACKGROUND:|IN PARALLEL(?= |\\s*$)|OTHERWISE(?= |\\s*$)|SCENARIO:|TIMEOUT(?= |\\s*$)|RETURN(?= |\\s*$)|SAMPLE(?= |\\s*$)|AFTER(?= |\\s*$)|ALLOW(?= |\\s*$)|FLOW:|GIVEN(?= |\\s*$)|NEEDS(?= |\\s*$)|RETRY(?= |\\s*$)|SERVE(?= |\\s*$)|START(?= |\\s*$)|WATCH(?= |\\s*$)|FAIL(?= |\\s*$)|ONCE(?= |\\s*$)|THEN(?= |\\s*$)|WAIT(?= |\\s*$)|WHEN(?= |\\s*$)|WITH(?= |\\s*$)|AND(?= |\\s*$)|BUT(?= |\\s*$)|PER(?= |\\s*$)|RUN(?= |\\s*$)|AS(?= |\\s*$)|GO(?= |\\s*$)|ON(?= |\\s*$)|\"\"\"|\\|))",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#subline-requires"
+        }
+      ]
+    },
+    "scenario": {
+      "match": "^\\s*(SCENARIO OUTLINE:|SCENARIO:)\\s*(.*?)\\s*$",
+      "captures": {
+        "1": {
+          "name": "keyword.control.structure.skein entity.name.section.skein"
+        },
+        "2": {
+          "name": "meta.title.skein entity.name.label.skein entity.name.function.label.skein"
+        }
+      }
+    },
+    "structure": {
+      "begin": "^\\s*(SCENARIO OUTLINE:|BACKGROUND:|SCENARIO:)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.structure.skein entity.name.section.skein"
+        }
+      },
+      "end": "$"
+    },
+    "step": {
+      "begin": "^\\s*(START(?= |\\s*$)|GIVEN(?= |\\s*$)|WATCH(?= |\\s*$)|WHEN(?= |\\s*$)|THEN(?= |\\s*$)|WAIT(?= |\\s*$)|AND(?= |\\s*$)|BUT(?= |\\s*$))",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.skein"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#reference"
+        }
+      ]
+    },
+    "line-run": {
+      "begin": "^\\s*(RUN(?= |\\s*$))",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.skein"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#ignored-quotes"
+        },
+        {
+          "include": "#call"
+        }
+      ]
+    },
+    "line-go": {
+      "begin": "^\\s*(GO(?= |\\s*$))",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.skein"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#ignored-quotes"
+        },
+        {
+          "include": "#call-with-cap"
+        },
+        {
+          "match": "\\b(AT MOST) (\\d+) (TIMES?)(?!\\w)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.skein"
+            },
+            "2": {
+              "name": "constant.numeric.skein"
+            },
+            "3": {
+              "name": "keyword.control.skein"
+            }
+          }
+        }
+      ]
+    },
+    "line-return": {
+      "begin": "^\\s*(RETURN(?= |\\s*$))",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.skein"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#ignored-quotes"
+        },
+        {
+          "include": "#reference"
+        },
+        {
+          "include": "#label"
+        },
+        {
+          "match": "(?<=\\}) +(AS)(?= +\\[)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.skein"
+            }
+          }
+        },
+        {
+          "match": "(?<=\\]) +(AND)(?= +\\{)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.skein"
+            }
+          }
+        }
+      ]
+    },
+    "line-fail": {
+      "begin": "^\\s*(FAIL(?= |\\s*$))",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.skein"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "name": "string.quoted.double.skein",
+          "match": "\"[^\"]*\""
+        }
+      ]
+    },
+    "subline-as": {
+      "begin": "^\\s*(AS(?= |\\s*$))",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.subline.skein"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#ignored-quotes"
+        },
+        {
+          "include": "#label"
+        }
+      ]
+    },
+    "subline-on": {
+      "begin": "^\\s*(ON(?= |\\s*$))",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.subline.skein"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#ignored-quotes"
+        },
+        {
+          "include": "#condition"
+        }
+      ]
+    },
+    "subline-retry": {
+      "match": "^\\s*(RETRY) +(\\d+) (TIMES EVERY) (\\d+(?:\\.\\d+)?)\\s*(ms|s|min|h|d)\\s*$",
+      "captures": {
+        "1": {
+          "name": "keyword.other.subline.skein"
+        },
+        "2": {
+          "name": "constant.numeric.skein"
+        },
+        "3": {
+          "name": "keyword.other.subline.skein"
+        },
+        "4": {
+          "name": "constant.numeric.skein"
+        },
+        "5": {
+          "name": "keyword.other.unit.skein"
+        }
+      }
+    },
+    "subline-timeout": {
+      "match": "^\\s*(TIMEOUT) +(\\d+(?:\\.\\d+)?)\\s*(ms|s|min|h|d)\\s*$",
+      "captures": {
+        "1": {
+          "name": "keyword.other.subline.skein"
+        },
+        "2": {
+          "name": "constant.numeric.skein"
+        },
+        "3": {
+          "name": "keyword.other.unit.skein"
+        }
+      }
+    },
+    "subline-with": {
+      "begin": "^\\s*(WITH(?= |\\s*$))",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.subline.skein"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#ignored-quotes"
+        },
+        {
+          "name": "entity.name.type.binding.skein",
+          "match": "(\\[)\\s*[\\w-]+\\s*(\\])",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.label.begin.skein"
+            },
+            "2": {
+              "name": "punctuation.definition.label.end.skein"
+            }
+          }
+        }
+      ]
+    },
+    "subline-per": {
+      "begin": "^\\s*(PER(?= |\\s*$))",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.subline.skein"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#ignored-quotes"
+        },
+        {
+          "include": "#reference"
+        },
+        {
+          "include": "#label"
+        },
+        {
+          "match": "(?<= )(IN)(?= .*\\{)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.subline.skein"
+            }
+          }
+        }
+      ]
+    },
+    "subline-in-batches-of": {
+      "match": "^\\s*(IN BATCHES OF) +(\\d*[1-9]\\d*)\\s*$",
+      "captures": {
+        "1": {
+          "name": "keyword.other.subline.skein"
+        },
+        "2": {
+          "name": "constant.numeric.skein"
+        }
+      }
+    },
+    "subline-in-chunks-of": {
+      "match": "^\\s*(IN CHUNKS OF) +(\\d*[1-9]\\d*) ?(B|KB|MB|GB)\\s*$",
+      "captures": {
+        "1": {
+          "name": "keyword.other.subline.skein"
+        },
+        "2": {
+          "name": "constant.numeric.skein"
+        },
+        "3": {
+          "name": "keyword.other.unit.skein"
+        }
+      }
+    },
+    "subline-in-parallel": {
+      "match": "^\\s*(IN PARALLEL) +(\\{)(\\d*[1-9]\\d*)(\\})\\s*$",
+      "captures": {
+        "1": {
+          "name": "keyword.other.subline.skein"
+        },
+        "2": {
+          "name": "punctuation.definition.value.begin.skein"
+        },
+        "3": {
+          "name": "constant.numeric.skein"
+        },
+        "4": {
+          "name": "punctuation.definition.value.end.skein"
+        }
+      }
+    },
+    "subline-after": {
+      "begin": "^\\s*(AFTER(?= |\\s*$))",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.subline.skein"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#label"
+        },
+        {
+          "match": "(?<=\\]) (AND)(?= \\[)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.subline.skein"
+            }
+          }
+        }
+      ]
+    },
+    "subline-sample": {
+      "match": "^\\s*(SAMPLE) +(\\d*[1-9]\\d*)\\s*$",
+      "captures": {
+        "1": {
+          "name": "keyword.other.subline.skein"
+        },
+        "2": {
+          "name": "constant.numeric.skein"
+        }
+      }
+    },
+    "subline-allow": {
+      "match": "^\\s*(ALLOW) +(\\{)(\\d+(?:\\.\\d+)?%|\\d+)(\\}) (FAILURES)\\s*$",
+      "captures": {
+        "1": {
+          "name": "keyword.other.subline.skein"
+        },
+        "2": {
+          "name": "punctuation.definition.value.begin.skein"
+        },
+        "3": {
+          "name": "constant.numeric.skein"
+        },
+        "4": {
+          "name": "punctuation.definition.value.end.skein"
+        },
+        "5": {
+          "name": "keyword.other.subline.skein"
+        }
+      }
+    },
+    "subline-once": {
+      "begin": "^\\s*(ONCE(?= |\\s*$))",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.subline.skein"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#ignored-quotes"
+        },
+        {
+          "include": "#reference"
+        }
+      ]
+    },
+    "subline-needs": {
+      "begin": "^\\s*(NEEDS(?= |\\s*$))",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.subline.skein"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "name": "variable.parameter.input.skein",
+          "match": "(\\{)(?!(?:input|config|each|run|last)\\})[A-Za-z0-9_]+(\\})",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.reference.begin.skein"
+            },
+            "2": {
+              "name": "punctuation.definition.reference.end.skein"
+            }
+          }
+        }
+      ]
+    },
+    "subline-requires": {
+      "begin": "^\\s*(REQUIRES(?= |\\s*$))",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.subline.skein"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#ignored-quotes"
+        },
+        {
+          "name": "entity.name.tag.skein",
+          "match": "(\\[)\\s*[A-Za-z0-9_][A-Za-z0-9_:.\\-/]*\\s*(\\])",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.label.begin.skein"
+            },
+            "2": {
+              "name": "punctuation.definition.label.end.skein"
+            }
+          }
+        },
+        {
+          "match": "(?<=\\])\\s*(AND)(?=(?: [^\\[]*)?\\[[^\\]]+\\])",
+          "captures": {
+            "1": {
+              "name": "keyword.other.subline.skein"
+            }
+          }
+        }
+      ]
+    },
+    "subline-serve": {
+      "begin": "^\\s*(SERVE(?= |\\s*$))",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.subline.skein"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#ignored-quotes"
+        },
+        {
+          "include": "#label"
+        }
+      ]
+    },
+    "subline-otherwise": {
+      "begin": "^\\s*(OTHERWISE(?= |\\s*$))",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.otherwise.skein"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "name": "variable.other.reference.skein",
+          "match": "(\\{)(failure)\\.(?:step|reason|message)(\\})",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.reference.begin.skein"
+            },
+            "2": {
+              "name": "variable.language.namespace.skein"
+            },
+            "3": {
+              "name": "punctuation.definition.reference.end.skein"
+            }
+          }
+        },
+        {
+          "include": "#reference"
+        }
+      ]
+    },
+    "subline": {
+      "begin": "^\\s*(STOP ON FAILURE(?= |\\s*$)|IN BATCHES OF(?= |\\s*$)|IN CHUNKS OF(?= |\\s*$)|IN PARALLEL(?= |\\s*$)|OTHERWISE(?= |\\s*$)|REQUIRES(?= |\\s*$)|TIMEOUT(?= |\\s*$)|SAMPLE(?= |\\s*$)|RETRY(?= |\\s*$)|AFTER(?= |\\s*$)|ALLOW(?= |\\s*$)|NEEDS(?= |\\s*$)|SERVE(?= |\\s*$)|WITH(?= |\\s*$)|ONCE(?= |\\s*$)|PER(?= |\\s*$)|AS(?= |\\s*$)|ON(?= |\\s*$))",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.subline.skein"
+        }
+      },
+      "end": "$"
+    },
+    "reference": {
+      "name": "variable.other.reference.skein",
+      "match": "(\\{)(?!(?:input|config|each|run|last)\\??\\})(?:(input|config|each|run|last)(?=\\.)|[A-Za-z0-9_]+)(?:\\.[A-Za-z0-9_]+)*(\\?)?(\\})",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.reference.begin.skein"
+        },
+        "2": {
+          "name": "variable.language.namespace.skein"
+        },
+        "3": {
+          "name": "punctuation.definition.optional.skein"
+        },
+        "4": {
+          "name": "punctuation.definition.reference.end.skein"
+        }
+      }
+    },
+    "doc-reference": {
+      "name": "variable.other.reference.skein",
+      "match": "(\\{)(?!(?:input|config|each|run|last)\\??\\})(?:(input|config|each|run|last)(?=\\.)|[A-Za-z_][A-Za-z0-9_]*)(?:\\.[A-Za-z0-9_]+)*(\\?)?(\\})",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.reference.begin.skein"
+        },
+        "2": {
+          "name": "variable.language.namespace.skein"
+        },
+        "3": {
+          "name": "punctuation.definition.optional.skein"
+        },
+        "4": {
+          "name": "punctuation.definition.reference.end.skein"
+        }
+      }
+    },
+    "label": {
+      "name": "entity.name.label.skein entity.name.function.label.skein",
+      "begin": "(\\[)(?=[^\\]]+\\])",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.label.begin.skein"
+        }
+      },
+      "end": "(\\])",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.label.end.skein"
+        }
+      },
+      "patterns": []
+    },
+    "condition": {
+      "name": "entity.name.label.skein entity.name.function.label.skein",
+      "begin": "(\\[)(?=[^\\]]+\\])",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.label.begin.skein"
+        }
+      },
+      "end": "(\\])",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.label.end.skein"
+        }
+      },
+      "patterns": [
+        {
+          "match": "(?<=\\[)\\s*(failed)(?=\\s*\\])",
+          "captures": {
+            "1": {
+              "name": "constant.language.skein"
+            }
+          }
+        },
+        {
+          "match": "(?<=\\[)\\s*(\\d+)(?=\\s*\\])",
+          "captures": {
+            "1": {
+              "name": "constant.numeric.skein"
+            }
+          }
+        },
+        {
+          "match": "(?<=\\[)\\s*(!)(?=\\w+\\s*\\])",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.skein"
+            }
+          }
+        },
+        {
+          "match": "(?<=\\[)\\s*\\w+ (<=|>=|!=|contains|=|<|>) \\s*(?:(true|false)|(-?\\d+(?:\\.\\d+)?)|(\"[^\\]]*\")|([^\\]]*[^\\]\\s]))(?=\\s*\\])",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.skein"
+            },
+            "2": {
+              "name": "constant.language.skein"
+            },
+            "3": {
+              "name": "constant.numeric.skein"
+            },
+            "4": {
+              "name": "string.quoted.double.skein"
+            },
+            "5": {
+              "name": "string.unquoted.value.skein"
+            }
+          }
+        }
+      ]
+    },
+    "ignored-quotes": {
+      "match": "\"[^\"]*\""
+    },
+    "call": {
+      "begin": "(?=\\[[^\\]]+\\])",
+      "end": "$",
+      "patterns": [
+        {
+          "name": "string.quoted.double.skein",
+          "match": "\"[^\"]*\""
+        },
+        {
+          "include": "#reference"
+        },
+        {
+          "include": "#label"
+        }
+      ]
+    },
+    "call-with-cap": {
+      "begin": "(?=\\[[^\\]]+\\])",
+      "end": "$",
+      "patterns": [
+        {
+          "name": "string.quoted.double.skein",
+          "match": "\"[^\"]*\""
+        },
+        {
+          "include": "#reference"
+        },
+        {
+          "include": "#label"
+        },
+        {
+          "match": "\\b(AT MOST) (\\d+) (TIMES?)(?!\\w)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.skein"
+            },
+            "2": {
+              "name": "constant.numeric.skein"
+            },
+            "3": {
+              "name": "keyword.control.skein"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

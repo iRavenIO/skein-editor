@@ -1,0 +1,69 @@
+[project]
+name = "skein-editor"
+version = "0.5.0"
+description = "Syntax highlighting for .skein files, generated from the keywords of the Skein core"
+readme = "README.md"
+license = "Apache-2.0"
+authors = [{ name = "iRaven" }]
+keywords = ["skein", "workflow", "pipeline", "editor", "language-server"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+requires-python = ">=3.11"
+dependencies = ["skein-core>=0.10,<1"]
+
+[project.urls]
+Homepage = "https://skein.iraven.io"
+Source = "https://github.com/iRavenIO/skein-editor"
+
+[project.scripts]
+skein-editor-generate = "skein_editor.generate:main"
+
+[project.entry-points."skein.commands"]
+lsp = "skein_editor.server.command:command"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/CHANGELOG.md"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/skein_editor"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff", "mypy"]
+
+[tool.uv]
+# Python from uv itself. The one from python.org for macOS cannot load SQLite extensions.
+python-preference = "only-managed"
+
+[tool.uv.sources]
+skein-core = { git = "https://github.com/iRavenIO/Skein", branch = "main" }
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["skein_editor"]
+
+[tool.mypy]
+python_version = "3.11"
+mypy_path = ["src"]
+explicit_package_bases = true
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

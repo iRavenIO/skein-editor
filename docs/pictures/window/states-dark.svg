@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -32 1184 736" width="1184" height="736" role="img" aria-label="The window with its states: selected text, found words, a row under the pointer, a row and a field with the focus, an error, a marked line and suggestions." font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" xml:space="preserve">
+<title>The window with its states: selected text, found words, a row under the pointer, a row and a field with the focus, an error, a marked line and suggestions.</title>
+<clipPath id="window"><rect width="1120" height="672" rx="10"/></clipPath>
+<rect x="-32" y="-32" width="1184" height="736" fill="#0b1d1c"/>
+<g clip-path="url(#window)">
+<rect x="0" y="0" width="1120" height="32" fill="#0b1d1c"/>
+<text x="560" y="20" font-size="12" text-anchor="middle"><tspan fill="#a2c1bc">orders.skein · shop</tspan></text>
+<rect x="0" y="32" width="48" height="616" fill="#071615"/>
+<rect x="0" y="32" width="48" height="48" fill="#1a3936"/>
+<path transform="translate(15 47) scale(0.75)" d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6" fill="none" stroke="#f5885d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(15 95) scale(0.75)" d="M18 11a7 7 0 1 1-14 0a7 7 0 1 1 14 0M20.5 20.5L16 16" fill="none" stroke="#89aaa5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(15 143) scale(0.75)" d="M8.5 6a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0M8.5 18a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0M20.5 9a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0M6 8.5v7M18 11.5c0 4-7 2-10.5 4.5" fill="none" stroke="#89aaa5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(15 191) scale(0.75)" d="M4 4h6v6H4zM4 14h6v6H4zM14 14h6v6h-6zM14 4h6v6h-6z" fill="none" stroke="#89aaa5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="48" y="32" width="224" height="616" fill="#071615"/>
+<rect x="271" y="32" width="1" height="616" fill="#213f3c"/>
+<text x="64" y="54" font-size="12" font-weight="600"><tspan fill="#eaf5f3">Explorer</tspan></text>
+<path transform="translate(62 74) scale(0.5)" d="M6 9l6 6l6-6" fill="none" stroke="#89aaa5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="80" y="85"><tspan fill="#a2c1bc">flows</tspan></text>
+<text x="96" y="109"><tspan fill="#a2c1bc">approve.skein</tspan></text>
+<rect x="48" y="116" width="223" height="24" fill="#ffffff0f"/>
+<text x="96" y="133"><tspan fill="#a2c1bc">greet.skein</tspan></text>
+<rect x="48" y="140" width="223" height="24" fill="#1a3936"/>
+<text x="96" y="157" font-weight="600"><tspan fill="#eaf5f3">orders.skein</tspan></text>
+<text x="256" y="157" text-anchor="end"><tspan fill="#eaf5f3">1</tspan></text>
+<text x="96" y="181"><tspan fill="#a2c1bc">parcel.skein</tspan></text>
+<rect x="48" y="188" width="223" height="24" fill="#ffffff0f"/>
+<rect x="48.5" y="188.5" width="222" height="23" fill="none" stroke="#74d0c6"/>
+<text x="96" y="205"><tspan fill="#eaf5f3">tea.skein</tspan></text>
+<path transform="translate(62 218) scale(0.5)" d="M6 9l6 6l6-6" fill="none" stroke="#89aaa5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="80" y="229"><tspan fill="#a2c1bc">steps</tspan></text>
+<text x="96" y="253"><tspan fill="#a2c1bc">first.py</tspan></text>
+<text x="96" y="277"><tspan fill="#a2c1bc">second.py</tspan></text>
+<text x="96" y="301"><tspan fill="#a2c1bc">shop.py</tspan></text>
+<text x="80" y="325"><tspan fill="#a2c1bc">post.py</tspan></text>
+<text x="80" y="349"><tspan fill="#a2c1bc">skein.toml</tspan></text>
+<rect x="272" y="32" width="848" height="36" fill="#0b1d1c"/>
+<rect x="272" y="67" width="848" height="1" fill="#213f3c"/>
+<rect x="272" y="32" width="120" height="36" fill="#122a28"/>
+<text x="288" y="55" font-weight="600"><tspan fill="#eaf5f3">orders.skein</tspan></text>
+<rect x="392" y="32" width="120" height="35" fill="#0b1d1c"/>
+<text x="408" y="55"><tspan fill="#a2c1bc">shop.py</tspan></text>
+<rect x="512" y="32" width="120" height="35" fill="#0b1d1c"/>
+<text x="528" y="55"><tspan fill="#a2c1bc">skein.toml</tspan></text>
+<rect x="272" y="68" width="848" height="456" fill="#122a28"/>
+<rect x="272" y="524" width="848" height="124" fill="#0b1d1c"/>
+<rect x="272" y="524" width="848" height="1" fill="#213f3c"/>
+<text x="288" y="546" font-size="12" font-weight="600" textLength="53"><tspan fill="#eaf5f3">Problems</tspan></text>
+<rect x="288" y="553" width="53" height="1" fill="#66918c"/>
+<text x="376" y="546" font-size="12" textLength="50"><tspan fill="#89aaa5">Terminal</tspan></text>
+<rect x="0" y="648" width="1120" height="24" fill="#0b1d1c"/>
+<rect x="0" y="648" width="1120" height="1" fill="#213f3c"/>
+<text x="16" y="664" font-size="12"><tspan fill="#a2c1bc">main</tspan></text>
+<text x="64" y="664" font-size="12"><tspan fill="#a2c1bc">1 error</tspan></text>
+<text x="1056" y="664" font-size="12" text-anchor="end"><tspan fill="#a2c1bc">Ln 16, Col 13</tspan></text>
+<text x="1104" y="664" font-size="12" text-anchor="end"><tspan fill="#a2c1bc">Skein</tspan></text>
+<rect x="272" y="376" width="848" height="20" fill="#ffffff0f"/>
+<rect x="374.8" y="216" width="210.6" height="20" fill="#235e5947"/>
+<rect x="421.6" y="116" width="46.8" height="20" fill="#1a3936"/>
+<rect x="422.1" y="116.5" width="45.8" height="19" fill="none" stroke="#74d0c6"/>
+<rect x="390.4" y="136" width="46.8" height="20" fill="#235e5936"/>
+<rect x="390.9" y="136.5" width="45.8" height="19" fill="none" stroke="#66918c"/>
+<rect x="491.8" y="156" width="46.8" height="20" fill="#235e5936"/>
+<rect x="492.3" y="156.5" width="45.8" height="19" fill="none" stroke="#66918c"/>
+<rect x="601" y="156" width="46.8" height="20" fill="#235e5936"/>
+<rect x="601.5" y="156.5" width="45.8" height="19" fill="none" stroke="#66918c"/>
+<rect x="476.2" y="416" width="46.8" height="20" fill="#235e5936"/>
+<rect x="476.7" y="416.5" width="45.8" height="19" fill="none" stroke="#66918c"/>
+<rect x="499.6" y="496" width="46.8" height="20" fill="#235e5936"/>
+<rect x="500.1" y="496.5" width="45.8" height="19" fill="none" stroke="#66918c"/>
+<text class="code" x="304.2" y="91" textLength="7.8" fill="#66918c" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">1</text>
+<text class="code" x="304.2" y="111" textLength="7.8" fill="#66918c" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">2</text>
+<text class="code" x="304.2" y="131" textLength="7.8" fill="#66918c" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">3</text>
+<text class="code" x="304.2" y="151" textLength="7.8" fill="#66918c" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">4</text>
+<text class="code" x="304.2" y="171" textLength="7.8" fill="#66918c" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">5</text>
+<text class="code" x="304.2" y="191" textLength="7.8" fill="#66918c" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">6</text>
+<text class="code" x="304.2" y="211" textLength="7.8" fill="#66918c" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">7</text>
+<text class="code" x="304.2" y="231" textLength="7.8" fill="#66918c" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">8</text>
+<text class="code" x="304.2" y="251" textLength="7.8" fill="#66918c" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">9</text>
+<text class="code" x="296.4" y="271" textLength="15.6" fill="#66918c" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">10</text>
+<text class="code" x="296.4" y="291" textLength="15.6" fill="#66918c" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">11</text>
+<text class="code" x="296.4" y="311" textLength="15.6" fill="#66918c" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">12</text>
+<text class="code" x="296.4" y="331" textLength="15.6" fill="#66918c" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">13</text>
+<text class="code" x="296.4" y="351" textLength="15.6" fill="#66918c" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">14</text>
+<text class="code" x="296.4" y="371" textLength="15.6" fill="#66918c" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">15</text>
+<text class="code" x="296.4" y="391" textLength="15.6" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">16</text>
+<text class="code" x="296.4" y="411" textLength="15.6" fill="#66918c" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">17</text>
+<text class="code" x="296.4" y="431" textLength="15.6" fill="#66918c" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">18</text>
+<text class="code" x="296.4" y="451" textLength="15.6" fill="#66918c" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">19</text>
+<text class="code" x="296.4" y="471" textLength="15.6" fill="#66918c" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">20</text>
+<text class="code" x="296.4" y="491" textLength="15.6" fill="#66918c" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">21</text>
+<text class="code" x="296.4" y="511" textLength="15.6" fill="#66918c" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">22</text>
+<text class="code" x="328" y="91" textLength="39" fill="#74d0c6" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">FLOW:</text>
+<text class="code" x="374.8" y="91" textLength="39" fill="#eaf5f3" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Write</text>
+<text class="code" x="421.6" y="91" textLength="15.6" fill="#eaf5f3" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">to</text>
+<text class="code" x="445" y="91" textLength="39" fill="#eaf5f3" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">every</text>
+<text class="code" x="491.8" y="91" textLength="62.4" fill="#eaf5f3" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">customer</text>
+<text class="code" x="343.6" y="131" textLength="39" fill="#74d0c6" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">GIVEN</text>
+<text class="code" x="390.4" y="131" textLength="23.4" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">the</text>
+<text class="code" x="421.6" y="131" textLength="46.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">orders</text>
+<text class="code" x="476.2" y="131" textLength="15.6" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">of</text>
+<text class="code" x="499.6" y="131" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">{</text>
+<text class="code" x="507.4" y="131" textLength="39" fill="#c5b2e8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">input</text>
+<text class="code" x="546.4" y="131" textLength="39" fill="#c5b2e8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">.file</text>
+<text class="code" x="585.4" y="131" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">}</text>
+<text class="code" x="359.2" y="151" textLength="15.6" fill="#74d0c6" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">AS</text>
+<text class="code" x="382.6" y="151" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">[</text>
+<text class="code" x="390.4" y="151" textLength="46.8" fill="#c5b2e8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">orders</text>
+<text class="code" x="437.2" y="151" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">]</text>
+<text class="code" x="343.6" y="171" textLength="31.2" fill="#74d0c6" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">WHEN</text>
+<text class="code" x="382.6" y="171" textLength="23.4" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">the</text>
+<text class="code" x="413.8" y="171" textLength="39" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">total</text>
+<text class="code" x="460.6" y="171" textLength="15.6" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">of</text>
+<text class="code" x="484" y="171" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">{</text>
+<text class="code" x="491.8" y="171" textLength="93.6" fill="#c5b2e8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">orders.count</text>
+<text class="code" x="585.4" y="171" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">}</text>
+<text class="code" x="601" y="171" textLength="46.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">orders</text>
+<text class="code" x="655.6" y="171" textLength="15.6" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">is</text>
+<text class="code" x="679" y="171" textLength="31.2" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">made</text>
+<text class="code" x="359.2" y="191" textLength="15.6" fill="#74d0c6" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">AS</text>
+<text class="code" x="382.6" y="191" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">[</text>
+<text class="code" x="390.4" y="191" textLength="39" fill="#c5b2e8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">total</text>
+<text class="code" x="429.4" y="191" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">]</text>
+<text class="code" x="359.2" y="211" textLength="15.6" fill="#74d0c6" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">ON</text>
+<text class="code" x="382.6" y="211" textLength="23.4" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">the</text>
+<text class="code" x="413.8" y="211" textLength="39" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">total</text>
+<text class="code" x="460.6" y="211" textLength="15.6" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">is</text>
+<text class="code" x="484" y="211" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">[</text>
+<text class="code" x="491.8" y="211" textLength="39" fill="#c5b2e8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">large</text>
+<text class="code" x="530.8" y="211" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">]</text>
+<text class="code" x="374.8" y="231" textLength="15.6" fill="#74d0c6" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">GO</text>
+<text class="code" x="398.2" y="231" textLength="23.4" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">and</text>
+<text class="code" x="429.4" y="231" textLength="23.4" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">end</text>
+<text class="code" x="460.6" y="231" textLength="15.6" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">it</text>
+<text class="code" x="484" y="231" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">[</text>
+<text class="code" x="491.8" y="231" textLength="39" fill="#c5b2e8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Large</text>
+<text class="code" x="538.6" y="231" textLength="39" fill="#c5b2e8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">order</text>
+<text class="code" x="577.6" y="231" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">]</text>
+<text class="code" x="343.6" y="251" textLength="23.4" fill="#74d0c6" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">RUN</text>
+<text class="code" x="374.8" y="251" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">a</text>
+<text class="code" x="390.4" y="251" textLength="46.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">letter</text>
+<text class="code" x="445" y="251" textLength="23.4" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">for</text>
+<text class="code" x="476.2" y="251" textLength="31.2" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">each</text>
+<text class="code" x="515.2" y="251" textLength="62.4" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">customer</text>
+<text class="code" x="585.4" y="251" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">[</text>
+<text class="code" x="593.2" y="251" textLength="39" fill="#c5b2e8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Write</text>
+<text class="code" x="640" y="251" textLength="54.6" fill="#c5b2e8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">letters</text>
+<text class="code" x="694.6" y="251" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">]</text>
+<text class="code" x="359.2" y="271" textLength="15.6" fill="#74d0c6" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">AS</text>
+<text class="code" x="382.6" y="271" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">[</text>
+<text class="code" x="390.4" y="271" textLength="54.6" fill="#c5b2e8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">letters</text>
+<text class="code" x="445" y="271" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">]</text>
+<text class="code" x="343.6" y="291" textLength="46.8" fill="#74d0c6" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">RETURN</text>
+<text class="code" x="398.2" y="291" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">{</text>
+<text class="code" x="406" y="291" textLength="117" fill="#c5b2e8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">letters.results</text>
+<text class="code" x="523" y="291" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">}</text>
+<text class="code" x="538.6" y="291" textLength="15.6" fill="#74d0c6" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">AS</text>
+<text class="code" x="562" y="291" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">[</text>
+<text class="code" x="569.8" y="291" textLength="54.6" fill="#c5b2e8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">letters</text>
+<text class="code" x="624.4" y="291" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">]</text>
+<text class="code" x="640" y="291" textLength="23.4" fill="#74d0c6" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">AND</text>
+<text class="code" x="671.2" y="291" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">{</text>
+<text class="code" x="679" y="291" textLength="93.6" fill="#c5b2e8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">totals.total</text>
+<text class="code" x="772.6" y="291" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">}</text>
+<text class="code" x="788.2" y="291" textLength="15.6" fill="#74d0c6" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">AS</text>
+<text class="code" x="811.6" y="291" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">[</text>
+<text class="code" x="819.4" y="291" textLength="39" fill="#c5b2e8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">total</text>
+<text class="code" x="858.4" y="291" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">]</text>
+<text class="code" x="343.6" y="331" textLength="62.4" fill="#74d0c6" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">SCENARIO</text>
+<text class="code" x="413.8" y="331" textLength="62.4" fill="#74d0c6" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">OUTLINE:</text>
+<text class="code" x="484" y="331" textLength="39" fill="#eaf5f3" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Write</text>
+<text class="code" x="530.8" y="331" textLength="54.6" fill="#eaf5f3" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">letters</text>
+<text class="code" x="359.2" y="351" textLength="31.2" fill="#74d0c6" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">THEN</text>
+<text class="code" x="398.2" y="351" textLength="23.4" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">the</text>
+<text class="code" x="429.4" y="351" textLength="46.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">letter</text>
+<text class="code" x="484" y="351" textLength="15.6" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">to</text>
+<text class="code" x="507.4" y="351" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">{</text>
+<text class="code" x="515.2" y="351" textLength="31.2" fill="#c5b2e8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">name</text>
+<text class="code" x="546.4" y="351" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">}</text>
+<text class="code" x="562" y="351" textLength="15.6" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">is</text>
+<text class="code" x="585.4" y="351" textLength="54.6" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">written</text>
+<text class="code" x="374.8" y="371" textLength="15.6" fill="#74d0c6" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">AS</text>
+<text class="code" x="398.2" y="371" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">[</text>
+<text class="code" x="406" y="371" textLength="46.8" fill="#c5b2e8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">letter</text>
+<text class="code" x="452.8" y="371" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">]</text>
+<text class="code" x="359.2" y="391" textLength="46.8" fill="#74d0c6" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">RETURN</text>
+<text class="code" x="413.8" y="391" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">{</text>
+<text class="code" x="421.6" y="391" textLength="101.4" fill="#c5b2e8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">letter.letter</text>
+<text class="code" x="523" y="391" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">}</text>
+<text class="code" x="359.2" y="431" textLength="23.4" fill="#74d0c6" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">PER</text>
+<text class="code" x="390.4" y="431" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">[</text>
+<text class="code" x="398.2" y="431" textLength="31.2" fill="#c5b2e8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">name</text>
+<text class="code" x="429.4" y="431" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">]</text>
+<text class="code" x="445" y="431" textLength="15.6" fill="#74d0c6" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">IN</text>
+<text class="code" x="468.4" y="431" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">{</text>
+<text class="code" x="476.2" y="431" textLength="93.6" fill="#c5b2e8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">orders.names</text>
+<text class="code" x="569.8" y="431" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">}</text>
+<text class="code" x="374.8" y="451" textLength="39" fill="#74d0c6" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">ALLOW</text>
+<text class="code" x="421.6" y="451" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">{</text>
+<text class="code" x="429.4" y="451" textLength="23.4" fill="#dcc38e" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">50%</text>
+<text class="code" x="452.8" y="451" textLength="7.8" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">}</text>
+<text class="code" x="468.4" y="451" textLength="62.4" fill="#74d0c6" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">FAILURES</text>
+<text class="code" x="343.6" y="491" textLength="70.2" fill="#74d0c6" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">SCENARIO:</text>
+<text class="code" x="421.6" y="491" textLength="39" fill="#eaf5f3" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Large</text>
+<text class="code" x="468.4" y="491" textLength="39" fill="#eaf5f3" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">order</text>
+<text class="code" x="359.2" y="511" textLength="31.2" fill="#74d0c6" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">FAIL</text>
+<text class="code" x="398.2" y="511" textLength="39" fill="#dcc38e" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">"more</text>
+<text class="code" x="445" y="511" textLength="31.2" fill="#dcc38e" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">than</text>
+<text class="code" x="484" y="511" textLength="7.8" fill="#dcc38e" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">5</text>
+<text class="code" x="499.6" y="511" textLength="54.6" fill="#dcc38e" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">orders"</text>
+<path d="M343.6 293l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2l2 -2l2 2" fill="none" stroke="#f48fa1"/>
+<rect x="421.6" y="377" width="2" height="18" fill="#f5885d"/>
+<rect x="421.6" y="396" width="320" height="120" fill="#1a3836"/>
+<rect x="422.1" y="396.5" width="319" height="119" fill="none" stroke="#213f3c"/>
+<rect x="421.6" y="396" width="320" height="20" fill="#ffffff1c"/>
+<path transform="translate(429.6 399) scale(0.5833)" d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3M8 12h8" fill="none" stroke="#eaf5f3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="code" x="451.6" y="411" textLength="93.6" fill="#eaf5f3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">orders.count</text>
+<text x="733.6" y="410" font-size="12" text-anchor="end"><tspan fill="#eaf5f3">int, line 3</tspan></text>
+<path transform="translate(429.6 419) scale(0.5833)" d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3M8 12h8" fill="none" stroke="#a2c1bc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="code" x="451.6" y="431" textLength="93.6" fill="#a2c1bc" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">orders.names</text>
+<path transform="translate(429.6 439) scale(0.5833)" d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3M8 12h8" fill="none" stroke="#a2c1bc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="code" x="451.6" y="451" textLength="85.8" fill="#a2c1bc" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">total.total</text>
+<path transform="translate(429.6 459) scale(0.5833)" d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3M8 12h8" fill="none" stroke="#a2c1bc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="code" x="451.6" y="471" textLength="101.4" fill="#a2c1bc" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">letter.letter</text>
+<path transform="translate(429.6 479) scale(0.5833)" d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3M8 12h8" fill="none" stroke="#a2c1bc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="code" x="451.6" y="491" textLength="31.2" fill="#a2c1bc" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">name</text>
+<path transform="translate(429.6 499) scale(0.5833)" d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3M8 12h8" fill="none" stroke="#a2c1bc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="code" x="451.6" y="511" textLength="78" fill="#a2c1bc" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">input.file</text>
+<rect x="752" y="76" width="352" height="80" rx="8" fill="#1a3836"/>
+<rect x="752.5" y="76.5" width="351" height="79" rx="8" fill="none" stroke="#213f3c"/>
+<rect x="760" y="84" width="232" height="28" rx="4" fill="#091918"/>
+<rect x="760.5" y="84.5" width="231" height="27" rx="4" fill="none" stroke="#74d0c6"/>
+<text x="768" y="103"><tspan fill="#eaf5f3">orders</tspan></text>
+<text x="1008" y="102" font-size="12"><tspan fill="#eaf5f3">1 of 6</tspan></text>
+<path transform="translate(1080 90) scale(0.6667)" d="M6 6l12 12M18 6L6 18" fill="none" stroke="#89aaa5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="760" y="120" width="232" height="28" rx="4" fill="#091918"/>
+<rect x="760.5" y="120.5" width="231" height="27" rx="4" fill="none" stroke="#213f3c"/>
+<text x="768" y="139"><tspan fill="#89aaa5">Replace</tspan></text>
+<path transform="translate(288 566) scale(0.5)" d="M6 9l6 6l6-6" fill="none" stroke="#89aaa5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="304" y="577"><tspan fill="#eaf5f3">orders.skein</tspan><tspan fill="#a2c1bc" dx="8">flows</tspan></text>
+<path transform="translate(304 588) scale(0.6667)" d="M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M9 9l6 6M15 9l-6 6" fill="none" stroke="#f48fa1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="328" y="601"><tspan fill="#eaf5f3">no line produces totals</tspan><tspan fill="#a2c1bc" dx="8">skein(D001)  Ln 11, Col 3</tspan></text>
+<text x="328" y="625"><tspan fill="#eaf5f3">Read an output of a line, named by AS or by the step name.</tspan></text>
+</g>
+<rect x="-0.5" y="-0.5" width="1121" height="673" rx="10.5" fill="none" stroke="#213f3c"/>
+</svg>
