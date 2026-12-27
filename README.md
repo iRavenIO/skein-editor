@@ -37,8 +37,6 @@ The flow needs Skein, a file `skein.toml`, which may be empty, and nothing else.
 
 ## Install
 
-The first release on PyPI is being prepared. Until it is there, install it with `pip install git+https://github.com/iRavenIO/skein-editor`.
-
 The language server goes into the development group of your project:
 
 ```console
